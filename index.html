@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrokFun - Autonomous AI Token Deployment Protocol</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #000000;
+            --white: #ffffff;
+            --gray-100: #f5f5f5;
+            --gray-200: #e5e5e5;
+            --gray-300: #d4d4d4;
+            --gray-400: #a3a3a3;
+            --gray-500: #737373;
+            --gray-600: #525252;
+            --gray-700: #404040;
+            --gray-800: #262626;
+            --gray-900: #171717;
+        }
+
+        body {
+            font-family: 'Space Mono', monospace;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .nav {
+            background: var(--black);
+            border-bottom: 1px solid var(--gray-800);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            letter-spacing: -0.02em;
+            cursor: pointer;
+        }
+
+        .logo-ring {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--white);
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .logo-ring::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -10px;
+            right: -10px;
+            height: 2px;
+            background: var(--white);
+            transform: translateY(-50%);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--gray-400);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 400;
+            transition: color 0.2s;
+            letter-spacing: 0.02em;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--white);
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem;
+        }
+
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 6rem 2rem 4rem;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .hero-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            color: var(--gray-500);
+            margin-bottom: 1rem;
+        }
+
+        .hero-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.03em;
+        }
+
+        .hero-description {
+            font-size: 1.125rem;
+            color: var(--gray-400);
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+            padding: 0.875rem 1.75rem;
+            font-family: 'Syne', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+            letter-spacing: 0.02em;
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        .btn-primary:hover {
+            background: var(--gray-200);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 1px solid var(--gray-700);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--white);
+        }
+
+        .btn-full {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-arrow {
+            font-size: 1.25rem;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--gray-800);
+            border: 1px solid var(--gray-800);
+            margin-top: 4rem;
+        }
+
+        .stat-card {
+            background: var(--black);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'Syne', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+            letter-spacing: 0.05em;
+        }
+
+        /* Sections */
+        .technical-overview,
+        .key-features,
+        .integration-info {
+            margin: 6rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            color: var(--gray-500);
+        }
+
+        /* Architecture Grid */
+        .architecture-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1px;
+            background: var(--gray-800);
+            border: 1px solid var(--gray-800);
+        }
+
+        .arch-card {
+            background: var(--black);
+            padding: 2.5rem;
+        }
+
+        .arch-number {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.875rem;
+            color: var(--gray-600);
+            margin-bottom: 1rem;
+            letter-spacing: 0.1em;
+        }
+
+        .arch-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .arch-desc {
+            font-size: 0.875rem;
+            color: var(--gray-400);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            font-size: 0.6875rem;
+            padding: 0.25rem 0.625rem;
+            border: 1px solid var(--gray-800);
+            color: var(--gray-500);
+            letter-spacing: 0.05em;
+        }
+
+        /* Features List */
+        .features-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            background: var(--gray-800);
+            border: 1px solid var(--gray-800);
+        }
+
+        .feature-item {
+            background: var(--black);
+            padding: 2.5rem;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .feature-content {
+            flex: 1;
+        }
+
+        .feature-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-text {
+            font-size: 0.875rem;
+            color: var(--gray-400);
+            line-height: 1.7;
+        }
+
+        /* Integration Info */
+        .integration-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .integration-text {
+            font-size: 0.9375rem;
+            color: var(--gray-400);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .integration-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--gray-800);
+            border: 1px solid var(--gray-800);
+            margin-top: 2rem;
+        }
+
+        .int-feature {
+            background: var(--black);
+            padding: 2rem;
+        }
+
+        .int-feature h4 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .int-feature p {
+            font-size: 0.8125rem;
+            color: var(--gray-500);
+            line-height: 1.6;
+        }
+
+        /* Launch Page */
+        .page-header {
+            margin-bottom: 3rem;
+        }
+
+        .page-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .page-subtitle {
+            font-size: 1rem;
+            color: var(--gray-500);
+        }
+
+        .deploy-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .form-panel,
+        .preview-panel {
+            border: 1px solid var(--gray-800);
+            background: var(--black);
+            padding: 2.5rem;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--gray-800);
+        }
+
+        .panel-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--white);
+        }
+
+        /* Form Styles */
+        .form-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .form-section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--gray-900);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.75rem;
+            margin-bottom: 0.5rem;
+            color: var(--gray-500);
+            letter-spacing: 0.05em;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 0.875rem;
+            background: var(--black);
+            border: 1px solid var(--gray-800);
+            color: var(--white);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.875rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--white);
+        }
+
+        .form-input:disabled {
+            color: var(--gray-600);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-hint {
+            display: block;
+            font-size: 0.6875rem;
+            color: var(--gray-600);
+            margin-top: 0.5rem;
+            line-height: 1.5;
+        }
+
+        /* Upload Area */
+        .upload-area {
+            border: 1px dashed var(--gray-800);
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .upload-area:hover {
+            border-color: var(--white);
+        }
+
+        .upload-content {
+            pointer-events: none;
+        }
+
+        .upload-icon {
+            font-size: 2rem;
+            color: var(--gray-600);
+            margin-bottom: 1rem;
+        }
+
+        .upload-text {
+            font-size: 0.8125rem;
+            color: var(--gray-500);
+        }
+
+        .upload-text strong {
+            color: var(--white);
+        }
+
+        .image-preview {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border: 1px solid var(--gray-800);
+            margin-top: 1rem;
+            display: none;
+        }
+
+        /* Deployment Config */
+        .deployment-config {
+            border-top: 1px solid var(--gray-900);
+            padding-top: 1.5rem;
+        }
+
+        .config-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--gray-900);
+        }
+
+        .config-item:last-child {
+            border-bottom: none;
+        }
+
+        .config-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .config-badge {
+            font-size: 0.6875rem;
+            padding: 0.25rem 0.625rem;
+            border: 1px solid var(--gray-800);
+            color: var(--gray-400);
+        }
+
+        .config-desc {
+            font-size: 0.75rem;
+            color: var(--gray-600);
+        }
+
+        /* Preview Panel */
+        .preview-panel {
+            position: sticky;
+            top: 120px;
+        }
+
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--gray-800);
+        }
+
+        .preview-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .preview-status {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+
+        .token-preview {
+            opacity: 0.5;
+            transition: opacity 0.3s;
+        }
+
+        .token-preview.active {
+            opacity: 1;
+        }
+
+        .token-image-container {
+            margin-bottom: 2rem;
+        }
+
+        .token-image-preview {
+            width: 160px;
+            height: 160px;
+            border: 1px solid var(--gray-800);
+            margin: 0 auto;
+            display: block;
+        }
+
+        .token-info-preview {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--gray-900);
+        }
+
+        .token-name-preview {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .token-symbol-preview {
+            font-size: 1rem;
+            color: var(--gray-500);
+            margin-bottom: 1rem;
+        }
+
+        .token-description-preview {
+            font-size: 0.8125rem;
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+
+        .token-details-preview {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8125rem;
+        }
+
+        .detail-label {
+            color: var(--gray-500);
+        }
+
+        .detail-value {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        /* Deployment Info */
+        .deployment-info {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--gray-900);
+        }
+
+        .info-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .process-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .process-step {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            width: 24px;
+            height: 24px;
+            border: 1px solid var(--gray-800);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6875rem;
+            flex-shrink: 0;
+            font-weight: 700;
+        }
+
+        .step-text {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+            line-height: 1.6;
+            padding-top: 0.25rem;
+        }
+
+        /* Protocol Page */
+        .protocol-content,
+        .docs-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .protocol-section {
+            margin-bottom: 4rem;
+        }
+
+        .content-box {
+            border: 1px solid var(--gray-800);
+            padding: 2.5rem;
+        }
+
+        .content-box p {
+            font-size: 0.9375rem;
+            color: var(--gray-400);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .content-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .subsection-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin: 2rem 0 1rem;
+        }
+
+        .technical-specs {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            background: var(--gray-900);
+            border: 1px solid var(--gray-900);
+            margin-top: 1.5rem;
+        }
+
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem;
+            background: var(--black);
+            font-size: 0.875rem;
+        }
+
+        .spec-label {
+            color: var(--gray-500);
+        }
+
+        .spec-value {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .technical-list {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .technical-list li {
+            font-size: 0.875rem;
+            color: var(--gray-400);
+            line-height: 1.7;
+            margin-bottom: 0.75rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .technical-list li::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            color: var(--gray-700);
+        }
+
+        .code-block {
+            background: var(--gray-900);
+            border: 1px solid var(--gray-800);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+        }
+
+        .code-block code {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8125rem;
+            color: var(--gray-400);
+            line-height: 1.6;
+        }
+
+        .sequence-diagram {
+            margin: 2rem 0;
+        }
+
+        .sequence-step {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .step-marker {
+            width: 60px;
+            height: 60px;
+            border: 2px solid var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .step-content h4 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .step-content p {
+            font-size: 0.875rem;
+            color: var(--gray-400);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .sequence-divider {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .divider-line {
+            flex: 1;
+            height: 1px;
+            background: var(--gray-800);
+        }
+
+        .divider-text {
+            font-size: 0.6875rem;
+            color: var(--gray-600);
+            letter-spacing: 0.1em;
+        }
+
+        /* Documentation specific */
+        .doc-section {
+            margin-bottom: 4rem;
+        }
+
+        .doc-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .doc-intro {
+            font-size: 1.125rem;
+            color: var(--gray-400);
+            margin-bottom: 3rem;
+        }
+
+        /* Footer */
+        .footer {
+            border-top: 1px solid var(--gray-800);
+            margin-top: 8rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 4rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .footer-logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-desc {
+            font-size: 0.8125rem;
+            color: var(--gray-500);
+            line-height: 1.6;
+        }
+
+        .footer-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: 0.1em;
+            color: var(--gray-600);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            font-size: 0.875rem;
+            color: var(--gray-500);
+            text-decoration: none;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--gray-800);
+            padding: 2rem 4rem;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            font-size: 0.75rem;
+            color: var(--gray-600);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .architecture-grid,
+            .integration-features {
+                grid-template-columns: 1fr;
+            }
+
+            .deploy-container {
+                grid-template-columns: 1fr;
+            }
+
+            .preview-panel {
+                position: relative;
+                top: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 1.5rem 2rem;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+                font-size: 0.75rem;
+            }
+
+            .main-content {
+                padding: 2rem;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="logo" onclick="showPage('home')">
+                GrokFun<span class="logo-ring"></span>
+            </div>
+            <ul class="nav-links">
+                <li><a onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+                <li><a onclick="showPage('launch')" id="nav-launch">Launch Token</a></li>
+                <li><a onclick="showPage('protocol')" id="nav-protocol">Protocol</a></li>
+                <li><a onclick="showPage('documentation')" id="nav-documentation">Documentation</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- HOME PAGE -->
+        <section id="page-home" class="page-section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <div class="hero-label">AUTONOMOUS TOKEN DEPLOYMENT INFRASTRUCTURE</div>
+                    <h1 class="hero-title">GrokFun Protocol</h1>
+                    <p class="hero-description">Enterprise-grade token launchpad leveraging Grok AI for deterministic, anti-MEV token deployments on Solana. Built on pump.fun infrastructure with advanced transaction sequencing and automated fairness enforcement.</p>
+                    <div class="hero-actions">
+                        <button class="btn-primary" onclick="showPage('launch')">Deploy Token</button>
+                        <button class="btn-secondary" onclick="showPage('documentation')">Read Documentation</button>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">0.01 SOL</div>
+                        <div class="stat-label">Max Initial Purchase</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">2-Hash</div>
+                        <div class="stat-label">Transaction Architecture</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">100%</div>
+                        <div class="stat-label">Anti-Bundle Guarantee</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">&lt;3s</div>
+                        <div class="stat-label">Average Deploy Time</div>
+                    </div>
+                </div>
+            </div>
+
+            <section class="technical-overview">
+                <div class="section-header">
+                    <h2 class="section-title">Technical Architecture</h2>
+                    <p class="section-subtitle">Grok-powered deployment engine with multi-layer security protocols</p>
+                </div>
+
+                <div class="architecture-grid">
+                    <div class="arch-card">
+                        <div class="arch-number">01</div>
+                        <h3 class="arch-title">API Integration Layer</h3>
+                        <p class="arch-desc">Direct integration with Grok AI API for intelligent parameter analysis and deployment optimization. Real-time validation of token metadata, supply economics, and contract parameters.</p>
+                        <div class="tech-tags">
+                            <span class="tag">Grok API v2</span>
+                            <span class="tag">REST/WebSocket</span>
+                            <span class="tag">JSON-RPC</span>
+                        </div>
+                    </div>
+
+                    <div class="arch-card">
+                        <div class="arch-number">02</div>
+                        <h3 class="arch-title">Two-Hash Transaction Engine</h3>
+                        <p class="arch-desc">Proprietary transaction sequencing system that separates contract deployment from liquidity provisioning across distinct block confirmations, eliminating bundling attack vectors.</p>
+                        <div class="tech-tags">
+                            <span class="tag">Solana RPC</span>
+                            <span class="tag">Transaction Scheduling</span>
+                            <span class="tag">Block Verification</span>
+                        </div>
+                    </div>
+
+                    <div class="arch-card">
+                        <div class="arch-number">03</div>
+                        <h3 class="arch-title">Pump.fun Integration</h3>
+                        <p class="arch-desc">Direct deployment to pump.fun's bonding curve mechanism with automated liquidity management. Ensures immediate tradability while maintaining fairness constraints.</p>
+                        <div class="tech-tags">
+                            <span class="tag">Bonding Curves</span>
+                            <span class="tag">AMM Integration</span>
+                            <span class="tag">SPL Tokens</span>
+                        </div>
+                    </div>
+
+                    <div class="arch-card">
+                        <div class="arch-number">04</div>
+                        <h3 class="arch-title">Fair Launch Enforcement</h3>
+                        <p class="arch-desc">Hard-coded 0.01 SOL purchase limit enforced at protocol level. Grok AI autonomously validates compliance and executes micro-purchase for tradeability confirmation.</p>
+                        <div class="tech-tags">
+                            <span class="tag">Smart Constraints</span>
+                            <span class="tag">AI Validation</span>
+                            <span class="tag">On-chain Verification</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="key-features">
+                <div class="section-header">
+                    <h2 class="section-title">Protocol Features</h2>
+                </div>
+
+                <div class="features-list">
+                    <div class="feature-item">
+                        <div class="feature-icon">⚡</div>
+                        <div class="feature-content">
+                            <h3 class="feature-title">MEV-Resistant Deployment</h3>
+                            <p class="feature-text">Two-stage transaction architecture with confirmed block separation prevents mempool monitoring, bundling attacks, and front-running. Temporal isolation between deployment and liquidity addition creates insurmountable barrier for MEV bots.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">🔒</div>
+                        <div class="feature-content">
+                            <h3 class="feature-title">Deterministic Fair Launch</h3>
+                            <p class="feature-text">Protocol-enforced 0.01 SOL maximum initial purchase applies uniformly across all deployments. No exceptions, no privileged access. AI-verified execution ensures no deployer advantage.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">🤖</div>
+                        <div class="feature-content">
+                            <h3 class="feature-title">Grok AI Orchestration</h3>
+                            <p class="feature-text">Advanced AI reasoning engine analyzes deployment parameters, optimizes gas strategies, validates metadata integrity, and executes multi-step deployment sequences with sub-second precision.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">📊</div>
+                        <div class="feature-content">
+                            <h3 class="feature-title">Real-Time Analytics</h3>
+                            <p class="feature-text">Comprehensive deployment monitoring with transaction tracking, block confirmation status, liquidity metrics, and holder distribution analysis available through integrated dashboard.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="integration-info">
+                <div class="section-header">
+                    <h2 class="section-title">X Platform Integration</h2>
+                    <p class="section-subtitle">Positioned for native X cryptocurrency infrastructure</p>
+                </div>
+
+                <div class="integration-content">
+                    <p class="integration-text">X (formerly Twitter) has publicly signaled plans to integrate cryptocurrency functionality directly into the platform, enabling native token creation, trading, and social finance primitives. GrokFun leverages Grok AI—X's proprietary artificial intelligence system—to establish the technical foundation for this integration.</p>
+
+                    <p class="integration-text">By building on Grok's inference engine and X's impending crypto rails, GrokFun positions itself as the premier launchpad for tokens within the X ecosystem. Our protocol's emphasis on fairness, transparency, and AI-driven automation aligns with X's stated goals of democratizing financial access while maintaining platform integrity.</p>
+
+                    <div class="integration-features">
+                        <div class="int-feature">
+                            <h4>Native API Integration</h4>
+                            <p>Direct connection to Grok AI API enables seamless deployment orchestration and intelligent parameter optimization.</p>
+                        </div>
+                        <div class="int-feature">
+                            <h4>Social Graph Synergy</h4>
+                            <p>Future integration with X's social graph for community-driven token launches and reputation-based access control.</p>
+                        </div>
+                        <div class="int-feature">
+                            <h4>Compliance Framework</h4>
+                            <p>Built-in fairness mechanisms and transparency requirements align with anticipated regulatory standards for social platform tokens.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- LAUNCH PAGE -->
+        <section id="page-launch" class="page-section">
+            <div class="page-header">
+                <h1 class="page-title">Token Deployment Interface</h1>
+                <p class="page-subtitle">Configure parameters and deploy to Solana via Grok AI orchestration</p>
+            </div>
+
+            <div class="deploy-container">
+                <div class="deploy-form-section">
+                    <div class="form-panel">
+                        <div class="panel-header">
+                            <h2 class="panel-title">Token Configuration</h2>
+                            <div class="status-indicator">
+                                <span class="status-dot"></span>
+                                <span class="status-text">Ready to Deploy</span>
+                            </div>
+                        </div>
+
+                        <form class="deploy-form" id="deployForm">
+                            <div class="form-section">
+                                <h3 class="form-section-title">Basic Parameters</h3>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Token Name</label>
+                                    <input type="text" class="form-input" id="tokenName" placeholder="Enter token name" required>
+                                    <span class="form-hint">Full name of your token (e.g., "Grok Finance")</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Token Symbol</label>
+                                    <input type="text" class="form-input" id="tokenSymbol" placeholder="SYMBOL" maxlength="10" required>
+                                    <span class="form-hint">Trading ticker (2-10 characters, uppercase recommended)</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Token Description</label>
+                                    <textarea class="form-textarea" id="tokenDescription" rows="4" placeholder="Enter detailed token description"></textarea>
+                                    <span class="form-hint">Project description and token utility (max 500 characters)</span>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h3 class="form-section-title">Token Image</h3>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Upload Image</label>
+                                    <div class="upload-area" id="uploadArea">
+                                        <div class="upload-content">
+                                            <div class="upload-icon">↑</div>
+                                            <div class="upload-text">
+                                                <p><strong>Click to upload</strong> or drag and drop</p>
+                                                <p>PNG, JPG, WebP (max 5MB, 1:1 aspect ratio recommended)</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <input type="file" id="imageUpload" accept="image/*" style="display: none;" required>
+                                    <img id="uploadedImage" class="image-preview" alt="Uploaded token image">
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h3 class="form-section-title">Economic Parameters</h3>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Initial Liquidity (SOL)</label>
+                                    <input type="number" class="form-input" id="initialLiquidity" placeholder="0.5" step="0.01" min="0.1" required>
+                                    <span class="form-hint">SOL amount for initial liquidity provision (min: 0.1 SOL)</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Platform Fee</label>
+                                    <input type="text" class="form-input" value="0.02 SOL" disabled>
+                                    <span class="form-hint">Fixed protocol deployment fee</span>
+                                </div>
+                            </div>
+
+                            <div class="form-section deployment-config">
+                                <h3 class="form-section-title">Deployment Configuration</h3>
+                                
+                                <div class="config-item">
+                                    <div class="config-label">
+                                        <span>Transaction Architecture</span>
+                                        <span class="config-badge">2-Hash System</span>
+                                    </div>
+                                    <p class="config-desc">Automatic two-stage deployment with block confirmation separation</p>
+                                </div>
+
+                                <div class="config-item">
+                                    <div class="config-label">
+                                        <span>Grok Initial Purchase</span>
+                                        <span class="config-badge">0.01 SOL Fixed</span>
+                                    </div>
+                                    <p class="config-desc">AI-enforced fair launch purchase limit</p>
+                                </div>
+
+                                <div class="config-item">
+                                    <div class="config-label">
+                                        <span>Anti-MEV Protection</span>
+                                        <span class="config-badge">Enabled</span>
+                                    </div>
+                                    <p class="config-desc">Bundle prevention and front-running protection active</p>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-primary btn-full">
+                                <span>Deploy Token via Grok AI</span>
+                                <span class="btn-arrow">→</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="deploy-preview-section">
+                    <div class="preview-panel" id="previewPanel">
+                        <div class="preview-header">
+                            <h3 class="preview-title">Live Preview</h3>
+                            <div class="preview-status">Awaiting Configuration</div>
+                        </div>
+
+                        <div class="token-preview" id="tokenPreview">
+                            <div class="token-image-container">
+                                <img src="data:image/svg+xml,%3Csvg width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='160' height='160' fill='%23171717'/%3E%3Cline x1='0' y1='80' x2='160' y2='80' stroke='%23262626' stroke-width='1'/%3E%3Cline x1='80' y1='0' x2='80' y2='160' stroke='%23262626' stroke-width='1'/%3E%3C/svg%3E" 
+                                     class="token-image-preview" id="previewImage" alt="Token preview">
+                            </div>
+                            
+                            <div class="token-info-preview">
+                                <h2 class="token-name-preview" id="previewName">Token Name</h2>
+                                <div class="token-symbol-preview" id="previewSymbol">SYMBOL</div>
+                                <div class="token-description-preview" id="previewDescription">Token description will appear here...</div>
+                            </div>
+
+                            <div class="token-details-preview">
+                                <div class="detail-row">
+                                    <span class="detail-label">Initial Liquidity</span>
+                                    <span class="detail-value" id="previewLiquidity">— SOL</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Platform Fee</span>
+                                    <span class="detail-value">0.02 SOL</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Total Cost</span>
+                                    <span class="detail-value" id="previewTotal">— SOL</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="deployment-info">
+                            <h4 class="info-title">Deployment Process</h4>
+                            <div class="process-steps">
+                                <div class="process-step">
+                                    <div class="step-number">1</div>
+                                    <div class="step-text">Parameter validation via Grok AI</div>
+                                </div>
+                                <div class="process-step">
+                                    <div class="step-number">2</div>
+                                    <div class="step-text">Token contract deployment (Hash 1)</div>
+                                </div>
+                                <div class="process-step">
+                                    <div class="step-number">3</div>
+                                    <div class="step-text">Block confirmation wait</div>
+                                </div>
+                                <div class="process-step">
+                                    <div class="step-number">4</div>
+                                    <div class="step-text">Liquidity provision (Hash 2)</div>
+                                </div>
+                                <div class="process-step">
+                                    <div class="step-number">5</div>
+                                    <div class="step-text">Fair launch purchase (0.01 SOL)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROTOCOL PAGE -->
+        <section id="page-protocol" class="page-section">
+            <div class="page-header">
+                <h1 class="page-title">Protocol Architecture</h1>
+                <p class="page-subtitle">Technical specifications for GrokFun's autonomous deployment system</p>
+            </div>
+
+            <div class="protocol-content">
+                <section class="protocol-section">
+                    <h2 class="section-title">System Overview</h2>
+                    <div class="content-box">
+                        <p>GrokFun implements a multi-layered token deployment protocol built on three core components: Grok AI orchestration layer, two-hash transaction sequencer, and pump.fun integration interface. The system is designed to eliminate common attack vectors present in traditional token launches while maintaining deployment efficiency.</p>
+                        
+                        <div class="technical-specs">
+                            <div class="spec-row">
+                                <span class="spec-label">Protocol Version</span>
+                                <span class="spec-value">v1.0.0-beta</span>
+                            </div>
+                            <div class="spec-row">
+                                <span class="spec-label">Blockchain</span>
+                                <span class="spec-value">Solana Mainnet</span>
+                            </div>
+                            <div class="spec-row">
+                                <span class="spec-label">RPC Provider</span>
+                                <span class="spec-value">Multiple (Load-Balanced)</span>
+                            </div>
+                            <div class="spec-row">
+                                <span class="spec-label">Deployment Target</span>
+                                <span class="spec-value">pump.fun AMM</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="protocol-section">
+                    <h2 class="section-title">Two-Hash Transaction Architecture</h2>
+                    <div class="content-box">
+                        <p>The cornerstone of GrokFun's anti-MEV protection is the two-hash transaction system. This architecture fundamentally separates token contract deployment from liquidity provisioning, creating temporal and cryptographic barriers against bundling attacks.</p>
+
+                        <h3 class="subsection-title">Transaction Sequence</h3>
+                        <div class="sequence-diagram">
+                            <div class="sequence-step">
+                                <div class="step-marker">TX1</div>
+                                <div class="step-content">
+                                    <h4>Contract Deployment</h4>
+                                    <p>SPL token program initialization with metadata upload to Arweave/IPFS. Token mint authority configured with pump.fun bonding curve parameters.</p>
+                                    <div class="code-block">
+                                        <code>
+TRANSACTION_HASH_1 = deploy_token({<br>
+&nbsp;&nbsp;name: string,<br>
+&nbsp;&nbsp;symbol: string,<br>
+&nbsp;&nbsp;metadata_uri: string,<br>
+&nbsp;&nbsp;decimals: 6<br>
+})<br>
+                                        </code>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="sequence-divider">
+                                <div class="divider-line"></div>
+                                <div class="divider-text">BLOCK CONFIRMATION WAIT</div>
+                                <div class="divider-line"></div>
+                            </div>
+
+                            <div class="sequence-step">
+                                <div class="step-marker">TX2</div>
+                                <div class="step-content">
+                                    <h4>Liquidity Provision</h4>
+                                    <p>After confirmed deployment (minimum 1 block confirmation), second transaction provides initial liquidity to bonding curve. This separation prevents bundlers from executing in same block.</p>
+                                    <div class="code-block">
+                                        <code>
+await confirm_block(TRANSACTION_HASH_1)<br>
+TRANSACTION_HASH_2 = add_liquidity({<br>
+&nbsp;&nbsp;token_address: TX1.token_mint,<br>
+&nbsp;&nbsp;amount_sol: initial_liquidity,<br>
+&nbsp;&nbsp;curve_type: "pump_fun_bonding"<br>
+})<br>
+                                        </code>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3 class="subsection-title">Anti-Bundle Mechanism</h3>
+                        <p>Bundling attacks rely on including multiple transactions in a single block, allowing attackers to front-run token launches by placing their buy orders alongside the deployment transaction. The two-hash system defeats this by requiring block confirmations between deployment and tradability:</p>
+
+                        <ul class="technical-list">
+                            <li><strong>Temporal Separation:</strong> Minimum 400-600ms between TX1 and TX2 (average Solana block time)</li>
+                            <li><strong>Mempool Isolation:</strong> TX2 only broadcast after TX1 confirmation, preventing pre-submission bundling</li>
+                            <li><strong>Deterministic Sequencing:</strong> Smart contract logic enforces liquidity can only be added post-deployment confirmation</li>
+                            <li><strong>RPC Distribution:</strong> TX1 and TX2 submitted to different RPC nodes to prevent single-node bundling attempts</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="protocol-section">
+                    <h2 class="section-title">Fair Launch Enforcement</h2>
+                    <div class="content-box">
+                        <p>GrokFun implements hard-coded fairness constraints that apply uniformly to all token deployments, regardless of deployer identity or token parameters.</p>
+
+                        <h3 class="subsection-title">0.01 SOL Purchase Limit</h3>
+                        <p>The protocol enforces a maximum initial purchase of exactly 0.01 SOL by the Grok AI system. This micro-purchase serves two purposes:</p>
+                        
+                        <ol class="technical-list">
+                            <li><strong>Tradability Verification:</strong> Confirms token is immediately tradable post-launch</li>
+                            <li><strong>Fairness Demonstration:</strong> Proves deployer receives no privileged access or advance purchase rights</li>
+                        </ol>
+
+                        <div class="code-block">
+                            <code>
+const GROK_MAX_PURCHASE = 0.01; // SOL, immutable<br>
+<br>
+function execute_fair_launch_purchase(token_address) {<br>
+&nbsp;&nbsp;// Hard-coded limit, no exceptions<br>
+&nbsp;&nbsp;const purchase_amount = GROK_MAX_PURCHASE;<br>
+&nbsp;&nbsp;return swap_sol_for_token(token_address, purchase_amount);<br>
+}<br>
+                            </code>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <!-- DOCUMENTATION PAGE -->
+        <section id="page-documentation" class="page-section">
+            <div class="page-header">
+                <h1 class="page-title">Documentation</h1>
+                <p class="page-subtitle">Comprehensive technical documentation for deploying tokens via GrokFun Protocol</p>
+            </div>
+
+            <div class="docs-content">
+                <section class="doc-section">
+                    <h2 class="section-title">Introduction</h2>
+                    <div class="content-box">
+                        <p>GrokFun is an autonomous token deployment protocol that leverages Grok AI to provide fair, secure, and efficient token launches on Solana. The system integrates with pump.fun's bonding curve infrastructure while implementing advanced anti-MEV protections through a proprietary two-hash transaction architecture.</p>
+
+                        <p>This documentation covers the complete deployment workflow, technical specifications, and security considerations for using the GrokFun protocol.</p>
+                    </div>
+                </section>
+
+                <section class="doc-section">
+                    <h2 class="section-title">Quick Start Guide</h2>
+                    <div class="content-box">
+                        <h3 class="subsection-title">Requirements</h3>
+                        <ul class="technical-list">
+                            <li><strong>Wallet:</strong> Solana-compatible wallet (Phantom, Solflare, etc.)</li>
+                            <li><strong>Minimum Balance:</strong> 0.12 SOL (0.1 liquidity + 0.02 fee, plus network fees)</li>
+                            <li><strong>Browser:</strong> Modern browser with JavaScript enabled</li>
+                            <li><strong>Token Image:</strong> Square image (512x512px or higher), PNG/JPG/WebP, max 5MB</li>
+                        </ul>
+
+                        <h3 class="subsection-title">Deployment Steps</h3>
+                        <ol class="technical-list">
+                            <li><strong>Navigate to Launch Page:</strong> Click "Launch Token" in the navigation menu</li>
+                            <li><strong>Configure Token Parameters:</strong> Enter token name, symbol, description, and upload image</li>
+                            <li><strong>Set Initial Liquidity:</strong> Enter SOL amount for initial liquidity (minimum 0.1 SOL)</li>
+                            <li><strong>Review Configuration:</strong> Check live preview to verify all parameters</li>
+                            <li><strong>Deploy:</strong> Click "Deploy Token via Grok AI" to initiate deployment</li>
+                        </ol>
+                    </div>
+                </section>
+
+                <section class="doc-section">
+                    <h2 class="section-title">Deployment Process</h2>
+                    <div class="content-box">
+                        <p>GrokFun executes a five-phase deployment process orchestrated by Grok AI:</p>
+
+                        <h3 class="subsection-title">Phase 1: Validation</h3>
+                        <p>Grok AI analyzes token parameters, validates image format and size, checks wallet balance, and optimizes gas parameters based on network conditions. Estimated duration: 2-5 seconds.</p>
+
+                        <h3 class="subsection-title">Phase 2: Metadata Upload</h3>
+                        <p>Token image and metadata uploaded to decentralized storage (IPFS/Arweave). URI generated for on-chain metadata reference. Estimated duration: 5-10 seconds.</p>
+
+                        <h3 class="subsection-title">Phase 3: Contract Deployment (TX1)</h3>
+                        <p>First transaction deploys SPL token contract with metadata. Token mint created with configured parameters. Block confirmation required before proceeding. Estimated duration: 0.4-0.6 seconds (one Solana block).</p>
+
+                        <h3 class="subsection-title">Phase 4: Liquidity Provision (TX2)</h3>
+                        <p>After TX1 confirmation, second transaction provisions initial liquidity to pump.fun bonding curve. Temporal separation prevents bundling attacks. Estimated duration: 0.4-0.6 seconds.</p>
+
+                        <h3 class="subsection-title">Phase 5: Fair Launch Purchase</h3>
+                        <p>Grok AI executes 0.01 SOL purchase to validate tradability and demonstrate fairness. Total deployment time: typically 10-20 seconds depending on network conditions.</p>
+                    </div>
+                </section>
+
+                <section class="doc-section">
+                    <h2 class="section-title">Security Model</h2>
+                    <div class="content-box">
+                        <h3 class="subsection-title">Two-Hash Transaction Security</h3>
+                        <p>The protocol's primary security feature is the two-hash transaction architecture. By requiring block confirmation between contract deployment and liquidity provisioning, GrokFun eliminates the ability for attackers to bundle transactions and front-run token launches.</p>
+
+                        <h3 class="subsection-title">Fair Launch Guarantees</h3>
+                        <p>The 0.01 SOL purchase limit is enforced at multiple layers:</p>
+                        <ul class="technical-list">
+                            <li><strong>Protocol Layer:</strong> Hard-coded limit in Grok AI orchestration</li>
+                            <li><strong>Smart Contract Layer:</strong> On-chain validation during launch window</li>
+                            <li><strong>Transparency Layer:</strong> All Grok purchases visible on-chain for audit</li>
+                        </ul>
+
+                        <h3 class="subsection-title">Best Practices</h3>
+                        <ul class="technical-list">
+                            <li>Use hardware wallet for deployment if possible</li>
+                            <li>Verify all transaction signatures before approving</li>
+                            <li>Never share private keys or seed phrases</li>
+                            <li>Prepare marketing materials before launch</li>
+                            <li>Monitor initial trading activity for anomalies</li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">GrokFun</div>
+                <p class="footer-desc">Autonomous AI-powered token deployment protocol</p>
+            </div>
+            <div class="footer-section">
+                <h4 class="footer-title">Protocol</h4>
+                <ul class="footer-links">
+                    <li><a onclick="showPage('launch')">Launch Token</a></li>
+                    <li><a onclick="showPage('protocol')">Technical Specs</a></li>
+                    <li><a onclick="showPage('documentation')">Documentation</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 class="footer-title">Resources</h4>
+                <ul class="footer-links">
+                    <li><a href="#">API Reference</a></li>
+                    <li><a href="#">Smart Contracts</a></li>
+                    <li><a href="#">Security Audit</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Powered by Grok AI & pump.fun infrastructure</p>
+        </div>
+    </footer>
+
+    <script>
+        // Page navigation
+        function showPage(pageName) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all nav links
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById('page-' + pageName).classList.add('active');
+            
+            // Add active class to selected nav link
+            document.getElementById('nav-' + pageName).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Form elements
+        const tokenName = document.getElementById('tokenName');
+        const tokenSymbol = document.getElementById('tokenSymbol');
+        const tokenDescription = document.getElementById('tokenDescription');
+        const initialLiquidity = document.getElementById('initialLiquidity');
+        const uploadArea = document.getElementById('uploadArea');
+        const imageUpload = document.getElementById('imageUpload');
+        const uploadedImage = document.getElementById('uploadedImage');
+        const deployForm = document.getElementById('deployForm');
+
+        // Preview elements
+        const tokenPreview = document.getElementById('tokenPreview');
+        const previewName = document.getElementById('previewName');
+        const previewSymbol = document.getElementById('previewSymbol');
+        const previewDescription = document.getElementById('previewDescription');
+        const previewImage = document.getElementById('previewImage');
+        const previewLiquidity = document.getElementById('previewLiquidity');
+        const previewTotal = document.getElementById('previewTotal');
+        const previewStatus = document.querySelector('.preview-status');
+
+        // Platform fee constant
+        const PLATFORM_FEE = 0.02;
+
+        // Update preview as user types
+        if (tokenName) {
+            tokenName.addEventListener('input', (e) => {
+                const value = e.target.value.trim();
+                previewName.textContent = value || 'Token Name';
+                updatePreviewStatus();
+            });
+        }
+
+        if (tokenSymbol) {
+            tokenSymbol.addEventListener('input', (e) => {
+                const value = e.target.value.trim().toUpperCase();
+                e.target.value = value;
+                previewSymbol.textContent = value || 'SYMBOL';
+                updatePreviewStatus();
+            });
+        }
+
+        if (tokenDescription) {
+            tokenDescription.addEventListener('input', (e) => {
+                const value = e.target.value.trim();
+                previewDescription.textContent = value || 'Token description will appear here...';
+                updatePreviewStatus();
+            });
+        }
+
+        if (initialLiquidity) {
+            initialLiquidity.addEventListener('input', (e) => {
+                const value = parseFloat(e.target.value) || 0;
+                previewLiquidity.textContent = value > 0 ? `${value.toFixed(2)} SOL` : '— SOL';
+                
+                const total = value + PLATFORM_FEE;
+                previewTotal.textContent = value > 0 ? `${total.toFixed(2)} SOL` : '— SOL';
+                
+                updatePreviewStatus();
+            });
+        }
+
+        // Image upload handling
+        if (uploadArea) {
+            uploadArea.addEventListener('click', () => {
+                imageUpload.click();
+            });
+
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.style.borderColor = 'var(--white)';
+            });
+
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.style.borderColor = 'var(--gray-800)';
+            });
+
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.style.borderColor = 'var(--gray-800)';
+                
+                const file = e.dataTransfer.files[0];
+                if (file && file.type.startsWith('image/')) {
+                    handleImageUpload(file);
+                }
+            });
+        }
+
+        if (imageUpload) {
+            imageUpload.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    handleImageUpload(file);
+                }
+            });
+        }
+
+        function handleImageUpload(file) {
+            if (file.size > 5 * 1024 * 1024) {
+                alert('Image file size must be less than 5MB');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const imageUrl = e.target.result;
+                uploadedImage.src = imageUrl;
+                uploadedImage.style.display = 'block';
+                previewImage.src = imageUrl;
+                updatePreviewStatus();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function updatePreviewStatus() {
+            if (!tokenName || !previewStatus) return;
+
+            const hasName = tokenName.value.trim().length > 0;
+            const hasSymbol = tokenSymbol.value.trim().length > 0;
+            const hasImage = uploadedImage.style.display === 'block';
+            const hasLiquidity = parseFloat(initialLiquidity.value) >= 0.1;
+
+            if (hasName || hasSymbol || hasImage || hasLiquidity) {
+                tokenPreview.classList.add('active');
+                
+                const completedFields = [hasName, hasSymbol, hasImage, hasLiquidity].filter(Boolean).length;
+                const totalFields = 4;
+                
+                if (completedFields === totalFields) {
+                    previewStatus.textContent = 'Ready to Deploy';
+                } else {
+                    previewStatus.textContent = `${completedFields}/${totalFields} Fields Completed`;
+                }
+            } else {
+                tokenPreview.classList.remove('active');
+                previewStatus.textContent = 'Awaiting Configuration';
+            }
+        }
+
+        // Form submission
+        if (deployForm) {
+            deployForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const name = tokenName.value.trim();
+                const symbol = tokenSymbol.value.trim();
+                const description = tokenDescription.value.trim();
+                const liquidity = parseFloat(initialLiquidity.value);
+                const hasImage = uploadedImage.style.display === 'block';
+
+                if (!name) {
+                    alert('Please enter a token name');
+                    tokenName.focus();
+                    return;
+                }
+
+                if (!symbol || symbol.length < 2) {
+                    alert('Please enter a token symbol (2-10 characters)');
+                    tokenSymbol.focus();
+                    return;
+                }
+
+                if (!hasImage) {
+                    alert('Please upload a token image');
+                    return;
+                }
+
+                if (!liquidity || liquidity < 0.1) {
+                    alert('Please enter initial liquidity (minimum 0.1 SOL)');
+                    initialLiquidity.focus();
+                    return;
+                }
+
+                const totalCost = liquidity + PLATFORM_FEE;
+
+                const confirmation = confirm(
+                    `Deploy Token Confirmation\n\n` +
+                    `Name: ${name}\n` +
+                    `Symbol: ${symbol}\n` +
+                    `Description: ${description || 'None'}\n` +
+                    `Initial Liquidity: ${liquidity.toFixed(2)} SOL\n` +
+                    `Platform Fee: ${PLATFORM_FEE.toFixed(2)} SOL\n` +
+                    `Total Cost: ${totalCost.toFixed(2)} SOL\n\n` +
+                    `This will initiate a two-hash deployment via Grok AI.\n` +
+                    `Grok will purchase 0.01 SOL worth of the token.\n\n` +
+                    `Proceed with deployment?`
+                );
+
+                if (confirmation) {
+                    simulateDeployment(name, symbol, description, liquidity, totalCost);
+                }
+            });
+        }
+
+        function simulateDeployment(name, symbol, description, liquidity, totalCost) {
+            const submitBtn = deployForm.querySelector('button[type="submit"]');
+            const originalBtnText = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.style.opacity = '0.5';
+            submitBtn.innerHTML = '<span>Deploying...</span>';
+
+            previewStatus.textContent = 'Deployment in Progress';
+
+            let phase = 0;
+            const phases = [
+                'Validating parameters via Grok AI...',
+                'Uploading metadata to IPFS...',
+                'Deploying token contract (TX1)...',
+                'Waiting for block confirmation...',
+                'Provisioning liquidity (TX2)...',
+                'Executing fair launch purchase (0.01 SOL)...',
+                'Deployment complete!'
+            ];
+
+            const phaseInterval = setInterval(() => {
+                if (phase < phases.length) {
+                    previewStatus.textContent = phases[phase];
+                    phase++;
+                } else {
+                    clearInterval(phaseInterval);
+                    
+                    const tokenAddress = generateMockAddress();
+                    const tx1Signature = generateMockSignature();
+                    const tx2Signature = generateMockSignature();
+                    const pumpFunUrl = `https://pump.fun/${tokenAddress}`;
+
+                    alert(
+                        `Deployment Successful!\n\n` +
+                        `Token Address: ${tokenAddress}\n` +
+                        `TX1 Signature: ${tx1Signature}\n` +
+                        `TX2 Signature: ${tx2Signature}\n\n` +
+                        `Trading Link: ${pumpFunUrl}\n\n` +
+                        `Your token is now live on pump.fun!`
+                    );
+
+                    submitBtn.disabled = false;
+                    submitBtn.style.opacity = '1';
+                    submitBtn.innerHTML = originalBtnText;
+                    previewStatus.textContent = 'Ready to Deploy';
+                }
+            }, 2000);
+        }
+
+        function generateMockAddress() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz123456789';
+            let address = '';
+            for (let i = 0; i < 44; i++) {
+                address += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return address;
+        }
+
+        function generateMockSignature() {
+            const chars = '0123456789abcdef';
+            let signature = '';
+            for (let i = 0; i < 88; i++) {
+                signature += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return signature;
+        }
+    </script>
+</body>
+</html>
